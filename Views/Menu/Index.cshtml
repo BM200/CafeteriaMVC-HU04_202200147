@@ -1,0 +1,38 @@
+@model List<CafeteriaMVC.Models.Producto>
+
+@{
+    ViewData["Title"] = "Menú de Cafetería";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Menú Disponible</h2>
+        <a asp-controller="MenuAdmin" asp-action="Index" class="btn btn-outline-secondary">
+            Ir a Administración
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            No hay productos disponibles en este momento.
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <span class="badge bg-info text-dark mb-2">@item.Categoria</span>
+                            <h5 class="card-title">@item.Nombre</h5>
+                            <p class="card-text fw-bold fs-5 text-success">Q @item.Precio.ToString("0.00")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
